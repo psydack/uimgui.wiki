@@ -33,15 +33,14 @@ WIP
 
 ## Generating files and dlls
 
-1. **Generate files**
-* run `generate-all.[sh or bat]`
+1. **Generate definitions** running `ImGui.NET-nativebuild/generate-all.[sh or bat]`
+2. **Copy new definitions to ImGui.NET project** running `ImGui.NET-nativebuild/copy-jsons-to-generatecode-csharp.[sh or bat]`
 
-2. **Copy new definitions to ImGui.NET project**
-* run `copy-jsons-to-generatecode-csharp.[sh or bat]`
+MAC/Linux
+3. Run `ImGui.NET/ci.sh`
 
+Windows
 3. **Generate the code from definitions to csharp**
 * run `dotnet run` inside `ImGui.NET/src/CodeGenerator` or open the `.sln` into Visual Studio and run the project CodeGenerator.
   * something like: `Outputting generated code files to ...` must to appear
-
-4. **Copy generated code to each project src**
-* run `CopyGenCodeToSrc.[sh or bat]` 
+  * **Copy generated code to each project src** running `CopyGenCodeToSrc.[sh or bat]` 
