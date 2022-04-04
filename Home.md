@@ -29,14 +29,22 @@ You can't build using Linux because the project use the `UnityEngine.dll`.
 * Windows you could use MinGW
   * Don’t forget to put `MinGW\bin` into your PATH
 
+**Install [Freetype](https://github.com/ocornut/imgui/tree/docking/misc/freetype)** 
+* For mac users, you could use `brew install freetype`
+
 **Clone repos below recursively**
 * https://github.com/psydack/ImGui.NET
 * https://github.com/psydack/ImGui.NET-nativebuild 
 
 ## Updating
 
-* Ensure  `-std=c++11` on `ImGui.Net-nativebuild/cimgui/makefile` CXXFLAGS
-* `ImGui.Net-nativebuild/cimgui/imgui/misc/freetype/imgui_freetype.h`
+* update submodules 
+  * `imgui` inside `cimgui` with docking (or any branch you want to)
+    * probably you'll need to change some declarations
+  
+
+* Ensure  `-std=c++11` is on `ImGui.Net-nativebuild/cimgui/makefile` CXXFLAGS
+* `ImGui.Net-nativebuild/cimgui/imgui/misc/freetype/imgui_freetype.[cpp and h]` change path `imgui.h` to `../../imgui.h`, `imgui_internal.h` and `imstb_rectpack.h`
 * Enable on `ImGui.Net-nativebuild/cimgui/imgui/imguiconfig.h`
   * #define IMGUI_USE_WCHAR32
   * #define IMGUI_ENABLE_FREETYPE
