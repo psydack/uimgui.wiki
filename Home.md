@@ -35,7 +35,13 @@ You can't build using Linux because the project use the `UnityEngine.dll`.
 
 ## Updating
 
-WIP
+* Ensure  `-std=c++11` on `ImGui.Net-nativebuild/cimgui/makefile` CXXFLAGS
+* `ImGui.Net-nativebuild/cimgui/imgui/misc/freetype/imgui_freetype.h`
+* Enable on `ImGui.Net-nativebuild/cimgui/imgui/imguiconfig.h`
+  * #define IMGUI_USE_WCHAR32
+  * #define IMGUI_ENABLE_FREETYPE
+  * #define IMGUI_ENABLE_STB_TRUETYPE
+
 
 ## Generating files and dlls
 
